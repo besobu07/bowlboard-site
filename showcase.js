@@ -1,3 +1,11 @@
+// Forward only an allowlisted campaign category, without storing it or tracking a visitor.
+(() => {
+ const source=new URL(location.href).searchParams.get('utm_source');
+ if(!source)return;
+ const v=source.toLowerCase(),category=['reddit','x','facebook','league','direct'].includes(v)?v:'other';
+ document.querySelectorAll('a[href="https://bowlboard.app/app/"]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('utm_source',category);a.href=u.href;});
+})();
+
 (() => {
   const showcase = document.querySelector('.product-showcase');
   if (!showcase) return;
